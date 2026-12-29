@@ -3,9 +3,19 @@ backend:
   branch: main
 
 media_folder: "images"
-public_folder: "/tria/images"
+public_folder: "/images"
 
 collections:
+  - name: "profile"
+    label: "Foto & Profil Beranda"
+    files:
+      - name: "home"
+        label: "Pengaturan Beranda"
+        file: "data/profile.json"
+        fields:
+          - { label: "Foto Utama Beranda", name: "photo", widget: "image", required: false }
+          - { label: "Bio Singkat", name: "bio", widget: "text", required: false }
+
   - name: "posts"
     label: "Tulisan (Posts)"
     folder: "posts"
@@ -15,5 +25,7 @@ collections:
       - { label: "Judul", name: "title", widget: "string" }
       - { label: "Kategori", name: "category", widget: "select", options: ["Poems", "Stories", "Thoughts"] }
       - { label: "Tanggal", name: "date", widget: "datetime" }
+      - { label: "Foto Sampul (Opsional)", name: "cover", widget: "image", required: false }
+      - { label: "Ringkasan Singkat", name: "excerpt", widget: "text", required: false }
       - { label: "Isi Tulisan", name: "body", widget: "markdown" }
       
