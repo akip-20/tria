@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
@@ -777,4 +776,645 @@
       height: 84px;
       border-radius: 22px;
       background: linear-gradient(135deg, #1E3A8A, #0A192F);
-    
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #64FFDA;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 10px 24px -8px rgba(100, 255, 218, 0.25);
+    }
+
+    .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .about-role {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .about-content p {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       10. TOAST NOTIFIKASI (PENGGANTI ALERT)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background-color: #0F172A;
+      color: #E6F1FF;
+      border: 1px solid var(--accent);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0 2.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE (MOBILE)
+       ========================================================================== */
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2.5rem 0 1.75rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .about-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.75rem 1.35rem;
+      }
+
+      .author-avatar {
+        margin: 0 auto;
+      }
+
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Kembali ke beranda Tria">
+        <span class="brand-dot"></span>
+        <span>Tria</span>
+      </div>
+
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#tulisan" id="navHome">Tulisan</a>
+          <a href="#profil">Profil</a>
+        </nav>
+
+        <!-- Tombol 3D Toggle Mode Gelap / Terang -->
+        <button
+          id="themeToggle"
+          class="theme-toggle-3d"
+          type="button"
+          aria-label="Ganti mode gelap atau terang"
+          title="Ganti tema Gelap / Terang"
+        >
+          <span class="toggle-track-icons" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span class="toggle-knob-3d" id="toggleKnob">
+            <svg id="themeIcon" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         TAMPILAN BERANDA (HOME VIEW)
+         ====================================================================== -->
+    <div id="homeView">
+      <!-- Hero Section dengan Galeri Foto Dinamis -->
+      <section class="hero">
+        <div class="hero-text">
+          <span class="hero-eyebrow">Catatan &amp; Ruang Tulis Pribadi</span>
+          <h1>Merangkai jeda menjadi puisi, cerita, dan catatan singkat.</h1>
+          <p>
+            Halo, selamat datang di ruang tulis <strong>Tria</strong>. Di sini aku menyimpan potongan rasa,
+            kisah fiksi sederhana, serta refleksi kecil tentang kehidupan dan hal-hal yang patut dikenang.
+          </p>
+        </div>
+
+        <!-- Area Foto Beranda yang Bisa Ditambahkan & Diganti Terus -->
+        <div class="photo-showcase" aria-label="Galeri foto beranda Tria">
+          <div class="photo-frame">
+            <img id="mainPhotoImg" alt="Foto beranda Tria" class="hidden" />
+            <div id="photoEmptyState" class="photo-empty-state">
+              <span>Belum ada foto ditampilkan.</span>
+              <span style="font-size: 0.8rem;">Klik "Tambah Foto" untuk mengunggah dari perangkat atau URL.</span>
+            </div>
+          </div>
+
+          <div class="photo-controls">
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+              <!-- Input file tersembunyi untuk unggah dari HP/komputer -->
+              <input type="file" id="photoFileInput" accept="image/*" multiple class="hidden" />
+              <button type="button" class="btn-photo btn-photo-primary" id="btnUploadPhoto">
+                + Tambah Foto
+              </button>
+              <button type="button" class="btn-photo btn-photo-secondary" id="btnToggleUrl">
+                Dari URL
+              </button>
+            </div>
+            <span id="photoCounter" style="font-size: 0.78rem; color: var(--text-muted);">0 foto</span>
+          </div>
+
+          <!-- Input URL Foto (Muncul saat tombol "Dari URL" diklik) -->
+          <div class="url-input-row" id="urlInputRow">
+            <input type="url" id="photoUrlInput" placeholder="Tempel tautan URL foto (https://...)" />
+            <button type="button" class="btn-photo btn-photo-primary" id="btnSaveUrl">Simpan</button>
+          </div>
+
+          <!-- Strip Thumbnail untuk memilih atau menghapus foto -->
+          <div class="photo-thumbnails" id="photoThumbnails" aria-label="Daftar foto tersimpan"></div>
+        </div>
+      </section>
+
+      <!-- Filter Kategori Utama -->
+      <section id="tulisan" aria-label="Filter kategori tulisan">
+        <div class="filter-bar" role="tablist">
+          <button class="filter-btn active" data-category="All" role="tab" aria-selected="true">All (Semua)</button>
+          <button class="filter-btn" data-category="Poems" role="tab" aria-selected="false">Poems (Puisi)</button>
+          <button class="filter-btn" data-category="Stories" role="tab" aria-selected="false">Stories (Cerita)</button>
+          <button class="filter-btn" data-category="Thoughts" role="tab" aria-selected="false">Thoughts (Opini)</button>
+        </div>
+
+        <!-- Daftar Kartu Artikel -->
+        <div class="articles-grid" id="articlesGrid"></div>
+      </section>
+
+      <!-- Bagian Profil Singkat -->
+      <section id="profil" class="about-section" aria-label="Tentang penulis">
+        <div class="author-avatar" id="authorAvatar" aria-hidden="true">T</div>
+        <div class="about-content">
+          <h3>Tria</h3>
+          <span class="about-role">Penulis &amp; Pengamat Hal-Hal Sederhana</span>
+          <p>
+            Senang mencatat perasaan yang lewat, merangkai kisah di sela kesibukan, dan menyimpan
+            potret momen favorit langsung di halaman ini. Menulis menjadi caraku untuk merawat ingatan,
+            merapikan pikiran, dan berbagi perspektif melalui puisi, cerita pendek, maupun catatan ringan.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         TAMPILAN BACA ARTIKEL PENUH (READER VIEW)
+         ====================================================================== -->
+    <article id="readerView" class="reader-view" aria-live="polite">
+      <button type="button" class="back-btn" id="backToHome">
+        ← Kembali ke Beranda
+      </button>
+
+      <header class="reader-header">
+        <div class="reader-meta">
+          <span id="readerBadge" class="category-badge"></span>
+          <span id="readerDate"></span>
+          <span>•</span>
+          <span id="readerTime"></span>
+        </div>
+        <h1 class="reader-title" id="readerTitle"></h1>
+      </header>
+
+      <div class="reader-body" id="readerBody"></div>
+    </article>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="currentYear"></span> Tria — Ditulis dengan tenang, disimpan selamanya.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: DATA ARTIKEL, GALERI FOTO DINAMIS, & TOGGLE TEMA 3D
+       ======================================================================== -->
+  <script>
+    // 1. DATA 3 ARTIKEL AWAL OLEH TRIA (Poems, Stories, Thoughts)
+    const articles = [
+      {
+        id: "jeda-di-antara-hujan",
+        category: "Poems",
+        title: "Jeda di Antara Hujan",
+        date: "29 Desember 2026",
+        readTime: "2 menit baca",
+        excerpt: "Tentang sore yang pelan, aroma tanah basah, dan keberanian untuk berhenti sejenak dari riuh yang tidak perlu.",
+        content: `
+          <div class="poem-stanza">Sore datang membawa suara rintik yang akrab,
+mengetuk jendela tanpa tergesa,
+seolah berkata bahwa tidak semua hal
+harus selesai tepat hari ini.</div>
+
+          <div class="poem-stanza">Di antara langkah-langkah yang sibuk mengejar,
+aku memilih duduk sebentar,
+menyeduh hangat, merapikan napas,
+dan membiarkan waktu bekerja dengan caranya.</div>
+
+          <div class="poem-stanza">Esok langit mungkin kembali cerah,
+atau tetap mendung seperti biasa,
+yang terpenting hari ini aku sudah berdamai
+dengan jeda yang sempat kutunda.</div>
+        `
+      },
+      {
+        id: "lampu-kuning-di-ujung-jalan",
+        category: "Stories",
+        title: "Lampu Kuning di Ujung Jalan",
+        date: "24 Desember 2026",
+        readTime: "4 menit baca",
+        excerpt: "Sebuah pertemuan tak disengaja di bawah temaram lampu jalan yang mengingatkan bahwa kehangatan sering datang dari hal sederhana.",
+        content: `
+          <p>Malam itu jalanan sedikit lebih sepi dari biasanya. Hujan baru saja reda, meninggalkan pantulan cahaya lampu kuning di permukaan aspal yang basah. Aku berjalan pelan sambil menggenggam kantong kertas berisi buku yang baru kupinjam dari toko kecil di sudut kota.</p>
+
+          <p>Di bawah halte dekat lampu merah, seorang nenek tampak sibuk merapikan dagangan bunga melatinya agar tidak terkena percikan air kendaraan. Tanpa berpikir panjang, aku menghampiri dan membeli dua ikat kecil untuk diletakkan di meja kamar.</p>
+
+          <p>"Terima kasih, Nak. Hati-hati di jalan, ya," ucapnya sambil tersenyum tulus.</p>
+
+          <p>Sepanjang perjalanan pulang, aroma melati yang lembut mengiringi langkahku. Tidak ada peristiwa besar yang terjadi malam itu, tetapi perasaanku terasa jauh lebih ringan. Kadang, kebaikan paling kecil justru mampu menyalakan kembali bagian diri kita yang sempat redup.</p>
+        `
+      },
+      {
+        id: "merawat-hal-sederhana",
+        category: "Thoughts",
+        title: "Merawat Hal-Hal Kecil yang Membuat Kita Tenang",
+        date: "19 Desember 2026",
+        readTime: "3 menit baca",
+        excerpt: "Kita sering mencari kebahagiaan di tempat yang jauh, padahal ketenangan sering bersembunyi di rutinitas kecil setiap hari.",
+        content: `
+          <p>Ada masa ketika kita merasa harus selalu mencapai sesuatu yang besar agar bisa merasa cukup. Kita menumpuk daftar target, membandingkan langkah dengan orang lain, lalu lupa menikmati perjalanan yang sedang kita jalani.</p>
+
+          <p>Belakangan ini aku belajar bahwa ketenangan tidak selalu datang dari pencapaian spektakuler. Ia sering hadir dalam bentuk yang jauh lebih sederhana: secangkir minuman hangat di pagi hari, halaman buku yang nyaman dibaca sebelum tidur, atau foto lama yang membuat kita kembali tersenyum saat melihatnya.</p>
+
+          <p>Merawat hal-hal kecil seperti itu bukan berarti berhenti bermimpi. Justru dari ruang hati yang tenang, kita bisa melangkah lebih jernih, lebih konsisten, dan lebih menghargai setiap proses yang sedang tumbuh.</p>
+        `
+      }
+    ];
+
+    // 2. REFERENSI ELEMEN DOM
+    const homeView = document.getElementById("homeView");
+    const readerView = document.getElementById("readerView");
+    const articlesGrid = document.getElementById("articlesGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const backToHomeBtn = document.getElementById("backToHome");
+    const brandHome = document.getElementById("brandHome");
+    const navHome = document.getElementById("navHome");
+
+    const readerBadge = document.getElementById("readerBadge");
+    const readerDate = document.getElementById("readerDate");
+    const readerTime = document.getElementById("readerTime");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerBody = document.getElementById("readerBody");
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const htmlEl = document.documentElement;
+
+    const mainPhotoImg = document.getElementById("mainPhotoImg");
+    const photoEmptyState = document.getElementById("photoEmptyState");
+    const photoFileInput = document.getElementById("photoFileInput");
+    const btnUploadPhoto = document.getElementById("btnUploadPhoto");
+    const btnToggleUrl = document.getElementById("btnToggleUrl");
+    const urlInputRow = document.getElementById("urlInputRow");
+    const photoUrlInput = document.getElementById("photoUrlInput");
+    const btnSaveUrl = document.getElementById("btnSaveUrl");
+    const photoThumbnails = document.getElementById("photoThumbnails");
+    const photoCounter = document.getElementById("photoCounter");
+    const authorAvatar = document.getElementById("authorAvatar");
+    const toastEl = document.getElementById("toast");
+
+    // 3. SET TAHUN OTOMATIS & NOTIFIKASI TOAST
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    let toastTimer;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2400);
+    }
+
+    // 4. LOGIKA TOGGLE TEMA 3D (SIMPAN DI LOCALSTORAGE)
+    function updateThemeIcon(theme) {
+      if (theme === "dark") {
+        themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      } else {
+        themeIcon.innerHTML = `
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        `;
+      }
+    }
+
+    const savedTheme = localStorage.getItem("tria-blog-theme") || "dark";
+    htmlEl.setAttribute("data-theme", savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = htmlEl.getAttribute("data-theme");
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      htmlEl.setAttribute("data-theme", nextTheme);
+      localStorage.setItem("tria-blog-theme", nextTheme);
+      updateThemeIcon(nextTheme);
+    });
+
+    // 5. LOGIKA GALERI FOTO BERANDA DINAMIS (LOCALSTORAGE + FILEREADER + URL)
+    const PHOTOS_KEY = "tria-blog-photos";
+    const ACTIVE_PHOTO_KEY = "tria-blog-active-photo";
+
+    let photos = [];
+    let activePhotoIndex = 0;
+
+    try {
+      const storedPhotos = JSON.parse(localStorage.getItem(PHOTOS_KEY));
+      if (Array.isArray(storedPhotos)) {
+        photos = storedPhotos;
+      }
+      const storedIndex = parseInt(localStorage.getItem(ACTIVE_PHOTO_KEY), 10);
+      if (!isNaN(storedIndex)) {
+        activePhotoIndex = storedIndex;
+      }
+    } catch (err) {
+      photos = [];
+    }
+
+    function savePhotosToStorage() {
+      try {
+        localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos));
+        localStorage.setItem(ACTIVE_PHOTO_KEY, String(activePhotoIndex));
+      } catch (err) {
+        showToast("Penyimpanan browser penuh. Gunakan foto lebih kecil atau URL.");
+      }
+    }
+
+    function renderPhotos() {
+      photoCounter.textContent = `${photos.length} foto`;
+
+      if (photos.length === 0) {
+        mainPhotoImg.classList.add("hidden");
+        mainPhotoImg.removeAttribute("src");
+        photoEmptyState.classList.remove("hidden");
+        photoThumbnails.innerHTML = "";
+        authorAvatar.innerHTML = "T";
+        return;
+      }
+
+      if (activePhotoIndex >= photos.length || activePhotoIndex < 0) {
+        activePhotoIndex = 0;
+      }
+
+      const activeSrc = photos[activePhotoIndex];
+      mainPhotoImg.src = activeSrc;
+      mainPhotoImg.classList.remove("hidden");
+      photoEmptyState.classList.add("hidden");
+
+      // Sinkronkan avatar di bagian profil dengan foto aktif
+      authorAvatar.innerHTML = `<img src="${activeSrc}" alt="Foto profil Tria" onerror="this.parentElement.textContent='T';" />`;
+
+      photoThumbnails.innerHTML = "";
+      photos.forEach((src, index) => {
+        const item = document.createElement("div");
+        item.className = `thumb-item ${index === activePhotoIndex ? "active" : ""}`;
+        item.title = "Klik untuk menjadikan foto utama";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Foto Tria ${index + 1}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "thumb-delete";
+        delBtn.textContent = "×";
+        delBtn.setAttribute("aria-label", `Hapus foto ${index + 1}`);
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          photos.splice(index, 1);
+          if (activePhotoIndex >= photos.length) {
+            activePhotoIndex = Math.max(0, photos.length - 1);
+          }
+          savePhotosToStorage();
+          renderPhotos();
+          showToast("Foto berhasil dihapus.");
+        });
+
+        item.addEventListener("click", () => {
+          activePhotoIndex = index;
+          savePhotosToStorage();
+          renderPhotos();
+        });
+
+        item.appendChild(img);
+        item.appendChild(delBtn);
+        photoThumbnails.appendChild(item);
+      });
+    }
+
+    btnUploadPhoto.addEventListener("click", () => {
+      photoFileInput.click();
+    });
+
+    photoFileInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          photos.push(event.target.result);
+          activePhotoIndex = photos.length - 1;
+          savePhotosToStorage();
+          renderPhotos();
+          showToast("Foto berhasil ditambahkan!");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      photoFileInput.value = "";
+    });
+
+    btnToggleUrl.addEventListener("click", () => {
+      urlInputRow.classList.toggle("active");
+      if (urlInputRow.classList.contains("active")) {
+        photoUrlInput.focus();
+      }
+    });
+
+    function addPhotoFromUrl() {
+      const url = photoUrlInput.value.trim();
+      if (!url) {
+        showToast("Masukkan tautan URL foto terlebih dahulu.");
+        return;
+      }
+      photos.push(url);
+      activePhotoIndex = photos.length - 1;
+      photoUrlInput.value = "";
+      urlInputRow.classList.remove("active");
+      savePhotosToStorage();
+      renderPhotos();
+      showToast("Foto dari URL berhasil ditambahkan!");
+    }
+
+    btnSaveUrl.addEventListener("click", addPhotoFromUrl);
+    photoUrlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addPhotoFromUrl();
+      }
+    });
+
+    // 6. FUNGSI RENDER KARTU ARTIKEL
+    function getBadgeClass(category) {
+      if (category === "Poems") return "badge-poems";
+      if (category === "Stories") return "badge-stories";
+      return "badge-thoughts";
+    }
+
+    function renderArticles(filterCategory = "All") {
+      const filtered =
+        filterCategory === "All"
+          ? articles
+          : articles.filter((item) => item.category === filterCategory);
+
+      articlesGrid.innerHTML = "";
+
+      filtered.forEach((article) => {
+        const card = document.createElement("article");
+        card.className = "article-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+
+        card.innerHTML = `
+          <div>
+            <div class="card-meta">
+              <span class="category-badge ${getBadgeClass(article.category)}">${article.category}</span>
+              <span class="card-date">${article.date}</span>
+            </div>
+            <h2>${article.title}</h2>
+            <p class="excerpt">${article.excerpt}</p>
+          </div>
+          <div class="card-footer">
+            <span>${article.readTime}</span>
+            <span class="read-more-arrow">Baca →</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openArticle(article));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openArticle(article);
+          }
+        });
+
+        articlesGrid.appendChild(card);
+      });
+    }
+
+    // 7. BUKA & TUTUP TAMPILAN BACA ARTIKEL
+    function openArticle(article) {
+      readerBadge.textContent = article.category;
+      readerBadge.className = `category-badge ${getBadgeClass(article.category)}`;
+      readerDate.textContent = article.date;
+      readerTime.textContent = article.readTime;
+      readerTitle.textContent = article.title;
+      readerBody.innerHTML = article.content;
+
+      homeView.classList.add("hidden");
+      readerView.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeArticle() {
+      readerView.classList.remove("active");
+      homeView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backToHomeBtn.addEventListener("click", closeArticle);
+    brandHome.addEventListener("click", closeArticle);
+    navHome.addEventListener("click", () => {
+      if (readerView.classList.contains("active")) {
+        closeArticle();
+      }
+    });
+
+    // 8. LOGIKA FILTER KATEGORI
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderArticles(btn.dataset.category);
+      });
+    });
+
+    // Render awal saat halaman dibuka
+    renderPhotos();
+    renderArticles("All");
+  </script>
+</body>
+</html>
