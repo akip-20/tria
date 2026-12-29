@@ -314,10 +314,11 @@
     .modal-body p { margin-bottom: 1rem; }
     .modal-body img { max-width: 100%; border-radius: 12px; margin: 1rem 0; }
     .modal-cover { width: 100%; max-height: 340px; object-fit: cover; border-radius: 14px; margin-top: 1rem; }
-    .modal-body.align-left { text-align: left; }
-    .modal-body.align-center { text-align: center; }
-    .modal-body.align-right { text-align: right; }
-    .modal-body.align-justify { text-align: justify; }
+    .modal-body.align-left, .modal-body.align-left p { text-align: left; }
+    .modal-body.align-center, .modal-body.align-center p { text-align: center; }
+    .modal-body.align-right, .modal-body.align-right p { text-align: right; }
+    .modal-body.align-justify, .modal-body.align-justify p { text-align: justify; }
+
 
     /* Footer */
     footer {
@@ -494,6 +495,7 @@
       return {
         title: frontmatter.title || 'Tanpa Judul',
         category: frontmatter.category || 'Thoughts',
+        align: (frontmatter.align || 'left').toLowerCase(),
         date: formattedDate,
         rawDate: frontmatter.date || '',
         cover: coverPath,
@@ -589,8 +591,10 @@
         coverEl.style.display = 'block';
       } else {
         coverEl.style.display = 'none';
-      }
-      document.getElementById('modalBody').innerHTML = marked.parse(art.body || '');
+      } 
+      const bodyEl = document.getElementById('modalBody');
+      bodyEl.className = `modal-body align-${art.align || 'left'}`;
+      bodyEl.innerHTML = marked.parse(art.body || '');
       modalOverlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
