@@ -1,0 +1,19 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/tria/images"
+
+collections:
+  - name: "posts"
+    label: "Tulisan (Posts)"
+    folder: "posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Judul", name: "title", widget: "string" }
+      - { label: "Kategori", name: "category", widget: "select", options: ["Poems", "Stories", "Thoughts"] }
+      - { label: "Tanggal", name: "date", widget: "datetime" }
+      - { label: "Isi Tulisan", name: "body", widget: "markdown" }
+      
