@@ -13,6 +13,9 @@ collections:
         label: "Pengaturan Beranda"
         file: "data/profile.json"
         fields:
+          - { label: "Nama Brand / Logo Atas", name: "brand", widget: "string", default: "Tria Side", required: false }
+          - { label: "Teks Kecil di Atas Judul (Eyebrow)", name: "eyebrow", widget: "string", default: "Catatan & Ruang Tulis Pribadi", required: false }
+          - { label: "Judul Utama Beranda", name: "headline", widget: "string", default: "Merangkai jeda menjadi puisi, cerita, dan catatan singkat.", required: false }
           - { label: "Foto Utama Beranda", name: "photo", widget: "image", required: false }
           - { label: "Bio Singkat", name: "bio", widget: "text", required: false }
 
@@ -20,11 +23,18 @@ collections:
     label: "Tulisan (Posts)"
     folder: "posts"
     create: true
+    delete: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{category}}) — {{date}}"
     fields:
-      - { label: "Nama Brand / Logo Atas", name: "brand", widget: "string", default: "Tria Side", required: false }
-      - { label: "Teks Kecil di Atas Judul (Eyebrow)", name: "eyebrow", widget: "string", default: "Catatan & Ruang Tulis Pribadi", required: false }
-      - { label: "Judul Utama Beranda", name: "headline", widget: "string", default: "Merangkai jeda menjadi puisi, cerita, dan catatan singkat.", required: false }
-      - { label: "Foto Utama Beranda", name: "photo", widget: "image", required: false }
-      - { label: "Bio Singkat", name: "bio", widget: "text", required: false }
-      
+      - { label: "Judul", name: "title", widget: "string" }
+      - { label: "Kategori", name: "category", widget: "select", options: ["Poems", "Stories", "Thoughts"] }
+      - { label: "Perataan Teks", name: "align", widget: "select", options: ["left", "center", "right", "justify"], default: "left" }
+      - { label: "Tanggal", name: "date", widget: "datetime" }
+      - { label: "Foto Sampul (Opsional)", name: "cover", widget: "image", required: false }
+      - { label: "Ringkasan Singkat", name: "excerpt", widget: "text", required: false }
+      - label: "Isi Tulisan"
+        name: "body"
+        widget: "markdown"
+        buttons: ["bold", "italic", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list", "link"]
+        hint: "Untuk garis bawah, tulis dengan <u>teks yang digarisbawahi</u>"
