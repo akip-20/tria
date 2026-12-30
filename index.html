@@ -305,12 +305,17 @@
       margin: 0.75rem 0 0.5rem;
       line-height: 1.25;
     }
-    .modal-body {
+      .modal-body {
       margin-top: 1.25rem;
       color: var(--text-secondary);
       font-size: 1rem;
-      line-height: 1.65; /* jarak antarbaris lebih rapat & nyaman dibaca */
+      line-height: 1.5; /* Jarak antar baris dalam 1 paragraf/bait (lebih rapat) */
     }
+    .modal-body p {
+      margin-bottom: 1.5rem; /* Jarak antar paragraf/bait (2x lebih jauh) */
+    }
+    .modal-body img { max-width: 100%; border-radius: 12px; margin: 1rem 0; }
+
     .modal-body p {
       margin-bottom: 1.35rem; /* jarak ruang kosong antar bait (Enter 2x) */
     }
