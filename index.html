@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tria Side — Poems, Stories &amp; Thoughts</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <meta name="description" content="Ruang tulis Tria - puisi, cerita fiksi, dan catatan reflektif." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,12 +79,11 @@
       color: var(--text-primary);
       text-decoration: none;
     }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      .brand-logo {
+      width: 32px; /* Atur ukuran sesuai selera */
+      height: 32px;
+      object-fit: contain;
+      border-radius: 6px; /* Hapus baris ini jika tidak mau sudut membulat */
     }
 
     /* 3D Theme Toggle */
@@ -356,7 +356,10 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="#" class="brand"><span class="brand-dot"></span>Tria Side</a>
+            <a href="#" class="brand">
+        <img src="images/logo.png" alt="Logo Tria" class="brand-logo" />
+        <span>Tria Side</span>
+      </a>
       <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema gelap atau terang">
         <span class="toggle-thumb" id="toggleThumb">🌙</span>
       </button>
